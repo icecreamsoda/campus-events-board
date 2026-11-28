@@ -16,6 +16,16 @@ export function StatusMessage(message, type = "status") {
 // Use el("article", "event-card") and append() a <time>, an <h3>,
 // a venue <p>, and a description <p>. Use formatDate(date).
 export function EventCard(event) {
+  const card = el("article", "event-card");
+  card.append(el("time", "event-date", formatDate(event.date)));
+  card.append(el("h3", "event-title", event.title));
+  card.append(el("p", "event-venue", event.venue));
+  card.append(el("p", "event-description", event.description));
+  return card;
 }
 
-export const formatDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("enUS", { month: "short", day: "numeric" });
+export const formatDate = (iso) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });

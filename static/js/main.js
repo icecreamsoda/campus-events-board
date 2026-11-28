@@ -52,6 +52,7 @@ function visibleEvents() {
 }
 
 function render() {
+  list.replaceChildren(...state.events.map(EventCard));
   // TODO 3.2: show the events with
   // list.replaceChildren(...state.events.map(EventCard));
 }
