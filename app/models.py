@@ -4,12 +4,14 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# TODO 4.2: write EventIn and Event.
-# EventIn: title, date, venue, description, with Field() rules from the slide.
-# Event: everything EventIn has, plus an id assigned by the server (UUID).
 class EventIn(BaseModel):
-    pass
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    title: str = Field(min_length=3, max_length=80)
+    date: datetime.date
+    venue: str = Field(min_length=2, max_length=80)
+    description: str = Field(default="", max_length=500)
 
 
 class Event(EventIn):
-    pass
+    id: UUID

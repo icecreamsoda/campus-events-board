@@ -17,9 +17,9 @@ def health():
 # TODO 4.3: add GET /api/events. It returns load_events().
 
 
-# TODO 4.2: add POST /api/events with status_code=201.
-# Build an Event with a uuid4() id and return it.
-# GA 4.3 makes it load the list, append, and save.
+@app.post("/api/events", status_code=201)
+def create_event(event_in: EventIn) -> Event:
+    return Event(id=uuid4(), **event_in.model_dump())
 
 
 # TODO 4.4: mount StaticFiles at "/" with directory="static" and html=True.
