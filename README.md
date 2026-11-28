@@ -1,6 +1,6 @@
 # Campus Events Board
 
-Built by Ferdinand Balita.
+Built by Ferdinand.
 
 <!-- TODO 5.4: one sentence on what this project is. -->
 
