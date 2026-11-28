@@ -8,25 +8,30 @@
   <!-- TODO 3.1: add the module script tag: <script type="module" src="./js/main.js"></script> -->
 </head>
 <body>
-  <!-- TODO 2.1: wrap the page in <header>, <main>, and <footer>. -->
-  <div class="site-header">
-    <h4>Campus Events</h4>
-    <!-- TODO 2.1: add a labelled search input: type="search", id="search". -->
-  </div>
+  <!-- TODO 2.1: wrap the page in <header>, <main>, and <footer>. DONE-->
+  <header class="site-header">
+    <h1>Campus Events</h1>
+    <label class="visually-hidden" for="search">Search events</label>
+    <input id="search" name="search" type="search" placeholder="Search by title or venue">
+  </header>
 
-  <div class="layout">
-    <div>
-      <h2>Upcoming events</h2>
-      <div id="event-list"></div>
-    </div>
+  <main class="layout">
+          <h2>Upcoming events</h2>
+          <div id="event-list"></div>
+    </main>
 
     <form id="event-form">
-      <h3>Add an event</h3>
+      <h2>Add an event</h2>
       <label for="title">Title</label>
       <input id="title" name="title" required minlength="3" maxlength="80">
 
       <label for="date">Date</label>
       <input id="date" name="date" type="date" required>
+
+      <label for="venue">Venue</label>
+      <input id="venue" name="venue" required minlength="2" maxlength="80">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" maxlength="500" rows="3"></textarea> 
 
       <!-- TODO 2.1: add a Venue field and a Description field, each with a <label>. -->
 
@@ -34,5 +39,6 @@
       <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
     </form>
   </div>
+  <footer class="site-footer"><p>Campus Events Board</p></footer>
 </body>
 </html>
