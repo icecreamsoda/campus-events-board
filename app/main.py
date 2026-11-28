@@ -9,7 +9,9 @@ from .storage import load_events, save_events
 app = FastAPI(title="Campus Events API")
 
 
-# TODO 4.1: add GET /api/health. It returns {"status": "ok"}.
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
 
 
 # TODO 4.3: add GET /api/events. It returns load_events().
