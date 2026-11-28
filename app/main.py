@@ -14,12 +14,18 @@ def health():
     return {"status": "ok"}
 
 
-# TODO 4.3: add GET /api/events. It returns load_events().
+@app.get("/api/events")
+def list_events():
+    return load_events()
 
 
 @app.post("/api/events", status_code=201)
 def create_event(event_in: EventIn) -> Event:
-    return Event(id=uuid4(), **event_in.model_dump())
+    events = load_events()
+    event = Event(id=uuid4(), **event_in.model_dump())
+    events.append(event.model_dump(mode="json"))
+    save_events(events)
+    return event
 
 
 # TODO 4.4: mount StaticFiles at "/" with directory="static" and html=True.
