@@ -1,5 +1,5 @@
 import { createEvent, getEvents } from "./api.js";
-import { EventCard, StatusMessage, formatDate } from "./render.js";
+import { EventCard, StatusMessage } from "./render.js";
 
 
 const list = document.querySelector("#event-list");
@@ -9,22 +9,7 @@ const feedback = document.querySelector("#feedback");
 const submitButton = form.querySelector("button");
 
 const state = {
-  events: [
-    {
-      id: "1",
-      title: "Full-Stack Seminar",
-      date: "2026-11-28",
-      venue: "Engineering Hall",
-      description: "Sample event for GA 3.2.",
-    },
-    {
-      id: "2",
-      title: "Hackathon Kickoff",
-      date: "2026-12-03",
-      venue: "Student Center",
-      description: "Sample event for GA 3.2.",
-    },
-  ],
+  events: [],
   query: "",
   status: "loading",
   error: null,
@@ -41,9 +26,15 @@ function showFeedback(message, type) {
 }
 
 async function loadEvents() {
-  // TODO 3.3: call getEvents(), then set state.status to "ready".
-  // On failure, set state.status to "error" and state.error to error.message.
-  // Call render() at the end either way.
+  try {
+    state.events = await getEvents();
+    state.status = "ready";
+    state.error = null;
+  } catch (error) {
+    state.status = "error";
+    state.error = error.message;
+  }
+  render();
 }
 
 function visibleEvents() {
@@ -52,9 +43,16 @@ function visibleEvents() {
 }
 
 function render() {
+  if (state.status === "loading") {
+    return list.replaceChildren(StatusMessage("Loading events..."));
+  }
+  if (state.status === "error") {
+    return list.replaceChildren(StatusMessage(state.error, "error"));
+  }
+  if (state.events.length === 0) {
+    return list.replaceChildren(StatusMessage("No events yet."));
+  }
   list.replaceChildren(...state.events.map(EventCard));
-  // TODO 3.2: show the events with
-  // list.replaceChildren(...state.events.map(EventCard));
 }
 
 search?.addEventListener("input", () => {
@@ -68,6 +66,4 @@ form.addEventListener("submit", (event) => {
   // showFeedback("Event added.", "success") or the error message; render().
 });
 
-render();
-
-// TODO 3.3: when loadEvents() works, replace the render() above with loadEvents();
+loadEvents();

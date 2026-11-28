@@ -1,5 +1,4 @@
 export async function getEvents() {
-  // TODO 5.1: fetch from "/api/events" instead of the Module 3 seed file.
   const response = await fetch("./data/seed.json");
 
   if (!response.ok) {
