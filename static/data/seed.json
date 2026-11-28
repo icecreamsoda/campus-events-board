@@ -1,0 +1,58 @@
+[
+  {
+    "id": "939f50c0-5420-4d9a-9fb8-bae16f86b625",
+    "title": "Full-Stack Seminar",
+    "date": "2026-11-28",
+    "venue": "Engineering Hall",
+    "description": "One day, one feature: browser, API, data store, and a pull request."
+  },
+  {
+    "id": "88aef318-dece-4f9a-a30c-7ee860db0ac1",
+    "title": "Hackathon Kickoff",
+    "date": "2026-12-03",
+    "venue": "Student Center",
+    "description": "Pitch ideas, form teams, and start building with mentors on hand."
+  },
+  {
+    "id": "e765bce9-b9ca-47e0-9fcb-3ba20fd90050",
+    "title": "Career Fair",
+    "date": "2026-12-10",
+    "venue": "Main Gym",
+    "description": "Meet recruiters from local tech companies. Bring printed CVs."
+  },
+  {
+    "id": "037ab186-c528-47a4-b57d-a85432829cb2",
+    "title": "Study Night",
+    "date": "2026-11-24",
+    "venue": "Library, Room 204",
+    "description": "Bring your notes and a laptop. Coffee and snacks provided."
+  },
+  {
+    "id": "127d4d8e-303a-435a-aa9e-d51ba819494f",
+    "title": "AI Research Talk",
+    "date": "2026-12-01",
+    "venue": "Science Building A",
+    "description": "Faculty share current work in machine learning. All majors welcome."
+  },
+  {
+    "id": "949c42d2-9b46-4e21-98bb-c2e274102de4",
+    "title": "Robotics Demo Day",
+    "date": "2026-12-05",
+    "venue": "Engineering Lab",
+    "description": "Student robots in action, from line followers to drones."
+  },
+  {
+    "id": "c5cb7f11-a138-4728-a095-dc678ab1a6ef",
+    "title": "Winter Concert",
+    "date": "2026-12-12",
+    "venue": "Auditorium",
+    "description": "The campus orchestra and choir close the semester."
+  },
+  {
+    "id": "577cae68-5b43-43a8-8447-001908cb5ac8",
+    "title": "Startup Pitch Night",
+    "date": "2026-12-08",
+    "venue": "Business School",
+    "description": "Five student teams pitch to a panel of local founders."
+  }
+]

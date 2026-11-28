@@ -1,0 +1,186 @@
+:root {
+  --color-primary: #1e2a44;
+  --color-accent: #0f766e;
+  --color-amber: #f2a33c;
+  --color-bg: #f7f5f0;
+  --color-text: #1b2433;
+  --color-muted: #5b6474;
+  --color-border: #e3ded2;
+  --color-surface: #ffffff;
+  --space-md: 1rem;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* TODO 2.2: make the header a flex row that pushes the search to the right. */
+.site-header {
+  padding: var(--space-md) 2rem;
+  background: var(--color-primary);
+  color: white;
+}
+
+/* TODO 2.2: give the <h1> a fluid font size with clamp(). */
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+#search {
+  min-width: 16rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* TODO 2.2: make #event-list a grid with repeat(auto-fill, minmax(16rem, 1fr)). */
+#event-list {
+  /* right now every card takes a full row */
+}
+
+.event-card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.event-date {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.event-title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.event-venue {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.event-description {
+  margin: 0.5rem 0 0;
+}
+
+.status {
+  margin: 0;
+  padding: var(--space-md) 0;
+  color: var(--color-muted);
+}
+
+.status.error {
+  color: #b3261e;
+}
+
+form {
+  display: grid;
+  gap: 0.35rem;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+label {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+button {
+  margin-top: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* TODO 2.3: add :hover and :disabled styles for button. */
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--color-amber);
+}
+
+.feedback {
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+.feedback.success {
+  color: var(--color-accent);
+}
+
+.feedback.error {
+  color: #b3261e;
+}
+
+.site-footer {
+  padding: 1.5rem 2rem 2.5rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
