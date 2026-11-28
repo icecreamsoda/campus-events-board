@@ -38,8 +38,12 @@ async function loadEvents() {
 }
 
 function visibleEvents() {
-  // TODO 3.4: return the events whose title or venue contains state.query.
-  // Lowercase both sides so the search ignores case.
+  const q = state.query.trim().toLowerCase();
+  if (!q) return state.events;
+  return state.events.filter(
+    (e) =>
+      e.title.toLowerCase().includes(q) || e.venue.toLowerCase().includes(q),
+  );
 }
 
 function render() {
@@ -49,14 +53,19 @@ function render() {
   if (state.status === "error") {
     return list.replaceChildren(StatusMessage(state.error, "error"));
   }
-  if (state.events.length === 0) {
-    return list.replaceChildren(StatusMessage("No events yet."));
+  const events = visibleEvents();
+  if (events.length === 0) {
+    const message = state.query.trim()
+      ? "No events match your search."
+      : "No events yet.";
+    return list.replaceChildren(StatusMessage(message));
   }
-  list.replaceChildren(...state.events.map(EventCard));
+  list.replaceChildren(...events.map(EventCard));
 }
 
 search?.addEventListener("input", () => {
-  // TODO 3.4: save search.value to state.query, then call render().
+  state.query = search.value;
+  render();
 });
 
 form.addEventListener("submit", (event) => {
