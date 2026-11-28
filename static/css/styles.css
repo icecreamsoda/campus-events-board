@@ -70,8 +70,8 @@ h1 {
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
   max-width: 72rem;
   margin: 0 auto;
   padding: 2rem;
@@ -82,15 +82,15 @@ h2 {
   font-size: 1.25rem;
 }
 
-/* TODO 2.2: make #event-list a grid with repeat(auto-fill, minmax(16rem, 1fr)). */
 #event-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); 
-  gap: var(--space-md);
-  /* right now every card takes a full row */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
 .event-card {
+  min-width: 0;
   padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -200,7 +200,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
 @media (min-width: 60rem) {
-  .layout {
-    grid-template-columns: 2fr 1fr;
+  #event-list {
+    gap: 1.5rem;
   }
 }
