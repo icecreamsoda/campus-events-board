@@ -37,12 +37,16 @@ body {
   padding: var(--space-md) 2rem;
   background: var(--color-primary);
   color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 /* TODO 2.2: give the <h1> a fluid font size with clamp(). */
 h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 4vw + 1rem, 3rem);
 }
 
 #search {
@@ -69,6 +73,9 @@ h2 {
 
 /* TODO 2.2: make #event-list a grid with repeat(auto-fill, minmax(16rem, 1fr)). */
 #event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); 
+  gap: var(--space-md);
   /* right now every card takes a full row */
 }
 
