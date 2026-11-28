@@ -1,5 +1,6 @@
 import { createEvent, getEvents } from "./api.js";
-import { EventCard, StatusMessage } from "./render.js";
+import { EventCard, StatusMessage, formatDate } from "./render.js";
+
 
 const list = document.querySelector("#event-list");
 const form = document.querySelector("#event-form");

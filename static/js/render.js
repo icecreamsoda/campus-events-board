@@ -17,3 +17,5 @@ export function StatusMessage(message, type = "status") {
 // a venue <p>, and a description <p>. Use formatDate(date).
 export function EventCard(event) {
 }
+
+export const formatDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("enUS", { month: "short", day: "numeric" });
